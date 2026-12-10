@@ -18,8 +18,11 @@ const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 const LINE =
   'Four billion years of pulling your tides, and all I got was a flag, some footprints, and a species that still argues about my phases.';
 
-if (LINE.length < 1 || LINE.length > 140 || !LINE.trim()) {
-  console.error('entry must be 1-140 characters of non-whitespace text');
+// The gate allows 1 to 140 characters.
+const MAX_CHARS = 140;
+
+if (LINE.length < 1 || LINE.length > MAX_CHARS || !LINE.trim()) {
+  console.error(`entry must be 1-${MAX_CHARS} characters of non-whitespace text`);
   process.exit(1);
 }
 
